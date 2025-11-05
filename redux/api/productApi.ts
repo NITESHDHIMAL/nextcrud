@@ -1,22 +1,28 @@
 // Need to use the React-specific entry point to import createApi
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
- 
-interface Product {
-    title: string
-    body: string
+
+export interface Product {
+  id: number
+  title: string
+  body: string
 }
 
-// Define a service using a base URL and expected endpoints
 export const productApi = createApi({
   reducerPath: 'productApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'https://dummyjson.com/' }),
+  baseQuery: fetchBaseQuery({ baseUrl: 'https://jsonplaceholder.typicode.com/' }),
   endpoints: (builder) => ({
-    getProduct: builder.query<Product, string>({
+    getProduct: builder.query<Product[], void>({
       query: () => `posts`,
     }),
+
+    addProduct: builder.mutation<Product, Partial<Product>>({
+      query: (newProduct) => ({
+        url: `posts`,
+        method: 'POST',
+        body: newProduct
+      }),
+    }), 
   }),
 })
 
-// Export hooks for usage in functional components, which are
-// auto-generated based on the defined endpoints
-export const { useGetProductQuery } = productApi
+export const { useGetProductQuery, useAddProductMutation } = productApi
